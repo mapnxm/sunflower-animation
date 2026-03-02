@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Taman Bunga Animasi 🌻🌹✳️</title>
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Comic Sans MS', 'Comic Sans', cursive, sans-serif;
+  background:linear-gradient(to top, #a0d8ef 68%, #fffcd2 100%);
+  text-align:center;
+  min-height:100vh;
+  transition: background 3s;
+}
+h1{
+  color:#ff8800;
+  letter-spacing:2px;
+  margin:24px 0 10px 0;
+  text-shadow:0 1px 3px #fff, 0 3px 10px #facd76;
+}
+#ground{
+  position:fixed;
+  bottom:0;
+  left:0;
+  width:100vw;
+  height:140px;
+  background-image:linear-gradient(to top,#947047 60%, #d5a56f 100%);
+  border-top-left-radius:100px 30px;
+  border-top-right-radius:100px 30px;
+  z-index:1;
+  box-shadow: 0 -4px 30px #d5a56f;
+}
+#clouds{
+  position: fixed;
+  top: 0;
+  left:0;
+  width:100vw;
+  height:220px;
+  z-index:8;
+  pointer-events:none;
+}
+.cloud-shape{
+  position:absolute;
+  background: #fffefa;
+  opacity:.93;
+  filter: blur(0.6px);
+  border-radius: 55% 70% 65% 65%/50% 70% 65% 55%;
+  animation:cloudwave 28s linear infinite;
+}
+.cloud-shape.big{
+  width:200px;height:75px;top:33px;left:4vw; animation-duration:34s;
+  border-radius:100px 78px 109px 97px/85px 70px 77px 109px;
+}
+.cloud-shape.mid{
+  width:110px;height:43px;top:88px;left:24vw;animation-delay:3s; animation-duration:31s;
+  border-radius:53% 40% 66% 84%/86% 75% 90% 69%;
+}
+.cloud-shape.small{
+  width:64px; height:27px; top:55px; left:40vw; animation-delay: 8s; animation-duration:27s;
+  border-radius: 55% 66% 70% 70%/58% 65% 61% 63%;
+}
+.cloud-shape.s2{width:185px;height:66px;top:65px;left:62vw; animation-delay:6s; animation-duration:36s;}
+.cloud-shape.s3{width:112px;height:39px;top:115px;left:79vw; animation-delay:2s; animation-duration:32s;}
+@keyframes cloudwave {
+  0% {transform: translateX(0) scaleY(1);}
+  18%{transform: translateX(5vw) scaleY(1.10);}
+  36%{transform: translateX(7vw) scaleY(1.05);}
+  62%{transform: translateX(11vw) scaleY(.98);}
+  80%{transform: translateX(16vw) scaleY(1.09);}
+  100% {transform: translateX(23vw) scaleY(1);}
+}
+
+#garden{
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:140px;
+  width:100vw;
+  height:390px;
+  min-height:310px;
+  z-index:12;
+  pointer-events:none;
+  display:block;
+}
+
+/* Place flowers close to ground */
+#plant, #rose, #edelweis{
+  position:absolute;
+  bottom:0;
+  z-index:2;
+  min-width:0;
+  pointer-events:none;
+}
+#plant{
+  left:50%;
+  transform:translateX(-50%);
+}
+#rose{
+  left:29%;
+  transform:translateX(-60%);
+}
+#edelweis{
+  left:71%;
+  transform:translateX(-38%);
+}
+
+/* ------------ COMMON STEM & WIGGLE ------------ */
+.plant-wiggle, .rose-wiggle, .edelweis-wiggle{
+  animation: sway 2.3s ease-in-out infinite;
+  transform-origin:bottom center;
+  will-change:transform;
+}
+@keyframes sway{
+  0%{   transform:rotate(-2deg);}
+  45%{  transform:rotate(2deg);}
+  85%{  transform:rotate(-1.7deg);}
+  100%{ transform:rotate(-2deg);}
+}
+/* ------------ Matahari (SUNFLOWER) ------------ */
+.stem{
+  width:14px;
+  height:0;
+  background:#409d47;
+  margin:0 auto;
+  border-radius:10px;
+  transition:height 1.5s;
+  position:relative;
+  z-index:3;
+  box-shadow:0 0 12px #1c702428;
+}
+.leaf-group{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:6;
+}
+.leaf-group1 { top:68px; }
+.leaf-group2 { top:125px; }
+.leaf-stalk{
+  width:27px;
+  height:5px;
+  background:#249f54;
+  border-radius:9px 14px 12px 7px;
+  position:absolute;
+  top:12px;
+  left:0;
+  z-index:2;
+  transform-origin:left center;
+  transform:rotate(-24deg);
+  opacity:0;
+  transition:opacity 1.1s;
+  box-shadow:0 1px 4px #17753a31;
+}
+.leaf-stalk.right{
+  left:7px;
+  transform:rotate(22deg) scaleX(-1);
+}
+.leaf{
+  width:58px;
+  height:33px;
+  background:#44b862;
+  border-radius:54% 82% 54% 101%/66% 82% 32% 80%;
+  position:absolute;
+  top:0;
+  left:17px;
+  opacity:0;
+  transition:opacity 1.3s, transform 1.1s;
+  box-shadow:0 2px 10px #24aa1332;
+  transform:scale(0.75);
+  border-bottom:3px solid #29b04c;
+}
+.leaf.right{
+  left:-28px;
+  transform:scaleX(-1) scale(0.75);
+}
+.flower-container{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:10;
+  top:-107px;
+  pointer-events:none;
+}
+.flower{
+  width:0;
+  height:0;
+  border-radius:50%;
+  background:#b89f30;
+  margin:0 auto;
+  position:relative;
+  box-shadow:0 4px 18px #79622e44;
+  transition:width 2s, height 2s, background 1.5s;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:11;
+}
+/* Sunflower Petals Radial Layout */
+.petal{
+  position:absolute;
+  width:52px;
+  height:84px;
+  left:50%; top:50%;
+  margin-left:-26px;
+  margin-top:-82px;
+  background:linear-gradient(to bottom, #ffe957 68%, #ffc838 100%);
+  border-radius:50% 50% 93% 99%/70% 100% 93% 100%;
+  box-shadow:0 9px 20px #ffd70017;
+  opacity:0;
+  transform-origin:50% 87%;
+  transition:opacity 1.6s, transform 1.2s;
+  z-index:3;
+  border:2.3px solid #e1ad19;
+  pointer-events:none;
+}
+.petal.show{
+  opacity:1 !important;
+  animation:swingPetal 2s cubic-bezier(.68,-0.55,.27,1.55);
+}
+@keyframes swingPetal {
+  0%{ transform:scaleY(0) rotate(var(--petal-rotate,0)); opacity:0;}
+  65%{ transform:scaleY(1.14) rotate(var(--petal-rotate,0));}
+  100%{ transform:scaleY(1) rotate(var(--petal-rotate,0)); }
+}
+.seed-head{
+  width:78px;
+  height:78px;
+  background:radial-gradient(ellipse at 53% 27%, #f2bd5a 0%, #964b13 45%, #53330a 100%);
+  border-radius:50%;
+  z-index:5;
+  box-shadow:0 1px 20px #ad913a3a;
+  border:4px solid #ffe288ee;
+  position:relative;
+  margin-top:6px;
+  opacity:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 1.2s, box-shadow 1.1s;
+}
+/* Sunflower Seeds/center dots */
+.sunflower-seeds{
+  position:absolute;
+  left:0;top:0;right:0;bottom:0;
+  border-radius:50%;
+  pointer-events:none;
+}
+.seed-dot{
+  position:absolute;
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#c98d28;
+  border:1px solid #aa7200;
+  opacity:0.80;
+}
+.seed-dot.dark{
+  background:#7d5020;
+  border-color:#53330a;
+}
+.seed-emoji{
+  font-size:36px;
+  position:absolute;
+  top:14px; left:12px;
+  filter:drop-shadow(0 4px 5px #874d0b11);
+  opacity:0;
+  transition:opacity 2.1s;
+}
+.seed{
+  width:36px;
+  height:36px;
+  background:radial-gradient(ellipse at 40% 65%,#32240b 20%,#705021 90%);
+  border-radius: 44% 48% 38% 54%/52% 38% 58% 60%;
+  margin:0 auto;
+  transition:transform 1.2s, opacity 0.45s;
+  position:relative;
+  z-index:10;
+  box-shadow:0 4px 12px #64451228;
+  opacity:1;
+}
+/* ------------ ROSE (Bunga Mawar) ------------ */
+.rose-stem{
+  width:11px;
+  height:0;
+  background:linear-gradient(#37893b 60%, #183313 100%);
+  margin:0 auto;
+  border-radius:9.5px 9.5px 17px 11.5px/6px 6px 85px 85px;
+  position:relative;
+  top:0;
+  transition:height 1.7s;
+  z-index:20;
+  box-shadow:0 0 5px #038d1340;
+}
+/* Batang penghubung kelopak mawar */
+.rose-flower-connector{
+  position: absolute;
+  left: 50%;
+  top: -37px;
+  width: 9px;
+  height: 45px;
+  margin-left: -4.5px;
+  background: linear-gradient(#37893b 60%, #183313 100%);
+  border-radius: 6px;
+  z-index:30;
+  display: none;
+  transition: height 1.5s;
+  box-shadow:0 0 6px #32772433;
+}
+.rose-flower-connector.show{
+  display:block;
+  height: 45px;
+}
+.rose-leaf{
+  width:33px;
+  height:20px;
+  background:linear-gradient(145deg,#51944f 65%,#3c723a 85%);
+  border-radius:0 97% 130% 0/60% 90% 130% 80%;
+  position:absolute;
+  left:17px;
+  top:24px;
+  opacity:0;
+  transform:rotate(-32deg);
+  box-shadow:0 2px 10px #3fa32a22;
+  transition:opacity 1.3s, transform 1s;
+  border-bottom:2px solid #2e5a16;
+}
+.rose-leaf.r{
+  left:-36px;
+  top:61px;
+  transform:scaleX(-1) rotate(-20deg);
+}
+.rose-flower{
+  position:absolute;
+  left:48%;
+  top:-90px;
+  transform:translateX(-50%) scale(0);
+  width:88px;
+  height:90px;
+  z-index:46;
+  transition:transform 1.3s cubic-bezier(.67,-0.2,.52,1.29);
+  pointer-events:none;
+  will-change:transform;
+}
+.rose-petal{
+  position:absolute;
+  background:radial-gradient(ellipse at 49% 38%, #eb314b 69%,#bd0731 100%);
+  border-radius:55% 80% 58% 75%/85% 65% 80% 74%;
+  opacity:0;
+  border:2px solid #c70734;
+  box-shadow:0 9px 35px #f3537370;
+  will-change:transform,opacity;
+  transition: opacity 1.1s, transform 1.4s;
+  pointer-events:none;
+}
+.rose-petal.c1{ left:24px; top:7px; width:42px;height:59px;z-index:46;}
+.rose-petal.c2{ left:35px; top:12px; width:38px;height:53px;z-index:46; }
+.rose-petal.c3{ left:8px; top:24px; width:33px;height:44px; }
+.rose-petal.c4{ left:43px; top:22px; width:36px;height:52px;}
+.rose-petal.c5{ left:16px; top:39px; width:34px;height:54px;}
+.rose-petal.c6{ left:39px; top:35px; width:39px;height:49px;}
+.rose-petal.c7{ left:28px; top:51px; width:36px;height:38px;}
+.rose-center{
+  position:absolute;
+  left:30px; top:30px;
+  width:28px;height:32px;
+  background:radial-gradient(circle,#fb678d 0%,#bd0731 80%);
+  border-radius:59% 99% 97% 81%/99% 99% 74% 74% ;
+  z-index:60;
+  border:2px solid #d01b55;
+  box-shadow:0 2px 13px #e81d6f26;
+  opacity:0;
+  transition:opacity 1.4s;
+}
+.rose-flower.sb{animation:sway 1.5s infinite;}
+.rose-flower.show{transform:translateX(-50%) scale(1.10);}
+.rose-petal.show{ opacity:1; }
+.rose-center.show{ opacity:1; }
+/* ------------ Edelweis ------------ */
+.edelweis-stem{
+  width:10px;
+  height:0;
+  background:linear-gradient(#96b063 60%, #446f33 100%);
+  margin:0 auto;
+  border-radius:9.5px 9.5px 18px 12.5px/7px 7px 97px 97px;
+  position:relative;
+  top:0;
+  transition:height 1.7s;
+  z-index:40;
+  box-shadow:0 0 10px #9bdb0840;
+}
+/* Batang penghubung bunga kelopak edelweis */
+.edelweis-flower-connector{
+  position: absolute;
+  left: 50%;
+  top: -30px;
+  width: 8px;
+  height: 38px;
+  margin-left: -4px;
+  background: linear-gradient(#96b063 60%, #446f33 100%);
+  border-radius: 5px;
+  z-index:50;
+  display: none;
+  transition: height 1.2s;
+  box-shadow:0 0 4px #70b6573e;
+}
+.edelweis-flower-connector.show{
+  display:block;
+  height: 38px;
+}
+.edelweis-leaf{
+  width:28px; height:17px;
+  background:linear-gradient(125deg,#9ddebe 60%,#adcfb9 90%);
+  border-radius:0 97% 125% 0/90% 90% 147% 87%;
+  position:absolute;
+  left:10px;
+  top:16px;
+  opacity:0;
+  transform:rotate(-24deg);
+  box-shadow:0 2px 9px #417e3771 inset;
+  border-bottom:2px solid #ceeede;
+  transition:opacity 1.6s, transform 1.1s;
+}
+.edelweis-leaf.r{
+  left:-30px;
+  top:44px;
+  transform:scaleX(-1) rotate(-13deg);
+}
+.edelweis-flower{
+  position:absolute;
+  left:43%;top:-68px;
+  transition:transform 1.25s cubic-bezier(.6,-0.18,.52,1.16);
+  pointer-events:none;
+}
+.ew-petal{
+  position:absolute;
+  width:54px;
+  height:24px;
+  left:50%; top:50%;
+  margin-left:-27px;margin-top:-12px;
+  background:linear-gradient(120deg,#fafcff 75%,#c9c7ba 100%);
+  border-radius:55% 89% 87% 88%/98% 98% 94% 90%;
+  opacity:0;
+  z-index:62;
+  transform-origin:center right;
+  pointer-events:none;
+  box-shadow:1px 2px 6px #999 18;
+  border:2px solid #e1e7dd;
+  transition:opacity 1.1s, transform 1.33s;
+  filter:drop-shadow(0 0 3px #eedef4);
+}
+.ew-petal.show{ opacity:1; }
+.ew-flower-center{
+  position:absolute;
+  left:26px; top:28px;
+  width:23px;height:23px;
+  background:radial-gradient(circle,#dcbb66 0%,#dbc362 90%);
+  border-radius:49% 99% 99% 67%/99% 99% 74% 74% ;
+  z-index:70;
+  border:2px solid #fff3b1;
+  box-shadow:0 2px 7px #e8d99056;
+  opacity:0;
+  transition:opacity 1.5s;
+}
+.edelweis-flower.show{ transform:translateX(-50%) scale(1.05);}
+.ew-flower-center.show{ opacity:1; }
+/* ---------- UI Text ---------- */
+#text{
+  position:fixed;
+  top:62px;
+  left:0; right:0;
+  width:100vw;
+  font-size:1.24em;
+  font-family:'Comic Sans MS','Comic Sans',sans-serif;
+  color:#513f03;
+  text-shadow:0 2px 14px #fffde9bb;
+  z-index:200;
+  font-weight:bold;
+  pointer-events:none;
+}
+/* KUPU-KUPU */
+#butterfly{
+  position:fixed;
+  left:17vw;
+  top:110px;
+  width:70px; height:46px;
+  z-index:18;
+  transition: left 4s cubic-bezier(.56,.05,.62,1.1),
+             top 3.2s cubic-bezier(.56,.05,.62,1.1);
+  pointer-events: none;
+  animation: butterfly-fly 13s ease-in-out infinite;
+}
+@keyframes butterfly-fly {
+  0%{ left:17vw; top:110px; transform:scale(1);}
+  7%{ left:25vw; top:63px;}
+  24%{ left:43vw; top:125px; transform:scale(1,-1);}
+  30%{ left:53vw; top:86px;}
+  39%{ left:57vw; top:99px;}
+  51%{ left:73vw; top:70px;}
+  62%{ left:81vw; top:133px;}
+  77%{ left:59vw; top:120px; transform:scale(-1,1);}
+  86%{ left:34vw; top:78px;}
+  100%{ left:17vw; top:110px; transform:scale(1);}
+}
+.butterfly-body{
+  position:absolute;top:17px;left:29px;width:13px;height:13px;
+  background:radial-gradient(circle,#4f2a0c 65%, #542604 100%);
+  border-radius:6.5px;
+  z-index:2;
+}
+.butterfly-wings-l,.butterfly-wings-r{
+  position:absolute;
+  width:32px;
+  height:24px;
+  background:radial-gradient(circle at 22px 8px,#ffd1f8 60%,#ff7fec 92%);
+  border-radius:51% 64% 85% 81% / 93% 93% 101% 108%;
+  top:3px;
+  left:2px;
+  transform: rotate(-14deg);
+  opacity:0.92;
+  border-left:2.5px solid #fff0f8;
+  box-shadow:0 1px 11px #ffb7e150;
+  z-index:1;
+  animation: wings-flap 1.3s infinite cubic-bezier(.74,.15,.99,.75);
+}
+.butterfly-wings-r{
+  left:auto; right:2px; transform: rotate(14deg) scaleX(-1);
+  background:radial-gradient(circle at 8px 8px,#ffd1f8 55%,#bc6fea 95%);
+  border-right:2.5px solid #ebe7f8;
+}
+@keyframes wings-flap {
+  0%,100%{transform:rotate(-14deg) scaleY(1);}
+  45%{transform:rotate(-16deg) scaleY(1.14);}
+  60%{transform:rotate(-18deg) scaleY(0.81);}
+}
+.butterfly-wings-r{animation-delay: .6s;}
+/* KELINCI */
+#rabbit{
+  position:fixed;
+  left: 82vw;
+  bottom: 127px;
+  width: 72px;
+  height: 59px;
+  z-index: 18;
+  pointer-events: none;
+  animation: rabbit-hop 13s ease-in-out infinite;
+}
+@keyframes rabbit-hop {
+  0%   {left:82vw;bottom:127px;}
+  12%  {left:66vw;bottom:143px;}
+  17%  {left:54vw;bottom:135px;}
+  20%  {left:56vw;bottom:122px;}
+  33%  {left:36vw;bottom:140px;}
+  40%  {left:27vw;bottom:146px;}
+  54%  {left:10vw;bottom:125px;}
+  61%  {left:10vw;bottom:154px;}
+  69%  {left:29vw;bottom:130px;}
+  74%  {left:39vw;bottom:139px;}
+  100% {left:82vw;bottom:127px;}
+}
+.rabbit-ear{
+  position:absolute;
+  width:12px;height:29px;
+  background:linear-gradient(140deg,#fff 75%,#f9cdfa 95%);
+  border-radius:90px 85px 41px 60px/54px 74px 43px 51px;
+  left:15px; top:5px;
+  transform:rotate(-17deg);
+  z-index:3;
+}
+.rabbit-ear.r{ left:45px; top:6px; transform:rotate(13deg);}
+.rabbit-face{
+  position:absolute;
+  left:20px;top:21px;
+  width:32px;height:27px;
+  background:#fff;
+  border-radius:54px 45px 35px 41px/38px 41px 30px 29px;
+  z-index:4;
+  box-shadow: 0 6px 11px #cdafd466;
+}
+.rabbit-eye,.rabbit-nose{
+  position:absolute;background:#453010;border-radius:50%;
+}
+.rabbit-eye{ width:5px;height:6px;top:16px;left:11px;}
+.rabbit-eye.r{left:19px;}
+.rabbit-nose{width:5px;height:4px;left:14px;top:20px;background:#ad637d;}
+.rabbit-mouth{position:absolute;left:14px;top:23px;width:5px;height:8px;border-radius:55% 55% 65% 55%/37% 65% 100% 100%;border-bottom:2px solid #a17090;}
+.rabbit-body{
+  position:absolute;left:13px;top:37px;width:30px;height:18px;
+  background:#fff;border-radius:40px 41px 40px 44px/27px 23px 50px 58px;
+  box-shadow: 0 2px 8px #d6c7e4ad;
+  z-index:2;
+}
+.rabbit-foot{
+  position:absolute;width:13px;height:11px;bottom:8px;background:#fff;border-radius:50%;left:6px;z-index:1;box-shadow:0 0 4px #d9bbbb44;
+}
+.rabbit-foot.r{left:29px;}
+/* Responsive fixes for mobile */
+@media (max-width:900px){
+  #ground{height:100px;}
+  #garden{height:270px;}
+}
+@media (max-width:600px){
+  #ground{
+    height:70px;
+    border-top-left-radius:50px 11px;
+    border-top-right-radius:50px 11px;
+  }
+  #garden{
+    height:170px;
+    min-height:120px;
+  }
+  #plant .flower,.flower, .flower-container,
+  #rose .rose-flower, .rose-flower,
+  #edelweis .edelweis-flower, .edelweis-flower{
+    transform: scale(1.29) translateY(-18px) !important;
+  }
+  #plant, #rose, #edelweis{
+    min-width: 0 !important;
+  }
+}
+@media (max-width:450px){
+  #garden{height:119px;}
+}
+</style>
+</head>
+<body>
+
+<h1>🌼 Taman Bunga Animasi: Matahari, Mawar, Edelweis! 🌹 + Hewan 🦋🐇</h1>
+<div id="text">Klik/tap untuk menanam bunga & lihat kelinci dan kupu-kupu!</div>
+<div id="clouds">
+  <div class="cloud-shape big"></div>
+  <div class="cloud-shape mid"></div>
+  <div class="cloud-shape small"></div>
+  <div class="cloud-shape s2"></div>
+  <div class="cloud-shape s3"></div>
+</div>
+<!-- Kupu-Kupu -->
+<div id="butterfly">
+  <div class="butterfly-wings-l"></div>
+  <div class="butterfly-wings-r"></div>
+  <div class="butterfly-body"></div>
+</div>
+<!-- Kelinci -->
+<div id="rabbit">
+  <div class="rabbit-ear"></div>
+  <div class="rabbit-ear r"></div>
+  <div class="rabbit-face">
+    <div class="rabbit-eye"></div>
+    <div class="rabbit-eye r"></div>
+    <div class="rabbit-nose"></div>
+    <div class="rabbit-mouth"></div>
+  </div>
+  <div class="rabbit-body"></div>
+  <div class="rabbit-foot"></div>
+  <div class="rabbit-foot r"></div>
+</div>
+<div id="garden">
+  <!-- SUNFLOWER -->
+  <div id="plant">
+    <div class="plant-wiggle">
+      <div class="seed" id="seed"></div>
+      <div class="stem" id="stem"></div>
+      <div class="leaf-group leaf-group1" id="leafGroup1">
+        <div class="leaf-stalk" id="leaf1-stalk"></div>
+        <div class="leaf" id="leaf1"></div>
+      </div>
+      <div class="leaf-group leaf-group2" id="leafGroup2">
+        <div class="leaf-stalk right" id="leaf2-stalk"></div>
+        <div class="leaf right" id="leaf2"></div>
+      </div>
+      <div class="flower-container" id="flowerContainer">
+        <div class="flower" id="flower"></div>
+      </div>
+    </div>
+  </div>
+  <!-- ROSE -->
+  <div id="rose">
+    <div class="rose-wiggle">
+      <div class="rose-stem" id="roseStem"></div>
+      <!-- batang penghubung kelopak mawar -->
+      <div class="rose-flower-connector" id="roseConnector"></div>
+      <div class="rose-leaf" id="roseLeaf"></div>
+      <div class="rose-leaf r" id="roseLeaf2"></div>
+      <div class="rose-flower" id="roseFlower">
+        <div class="rose-petal c1"></div>
+        <div class="rose-petal c2"></div>
+        <div class="rose-petal c3"></div>
+        <div class="rose-petal c4"></div>
+        <div class="rose-petal c5"></div>
+        <div class="rose-petal c6"></div>
+        <div class="rose-petal c7"></div>
+        <div class="rose-center"></div>
+      </div>
+    </div>
+  </div>
+  <!-- EDELWEIS -->
+  <div id="edelweis">
+    <div class="edelweis-wiggle">
+      <div class="edelweis-stem" id="edelStem"></div>
+      <div class="edelweis-flower-connector" id="edelConnector"></div>
+      <div class="edelweis-leaf" id="edelLeaf"></div>
+      <div class="edelweis-leaf r" id="edelLeaf2"></div>
+      <div class="edelweis-flower" id="edelFlower">
+        <!-- petals/center will be js generated -->
+      </div>
+    </div>
+  </div>
+</div>
+<div id="ground"></div>
+<script>
+let stage=0;
+let text=document.getElementById("text");
+const seed = document.getElementById("seed");
+const stem = document.getElementById("stem");
+const flower = document.getElementById("flower");
+const flowerContainer = document.getElementById("flowerContainer");
+const leaf1 = document.getElementById("leaf1");
+const leaf2 = document.getElementById("leaf2");
+const leaf1Stalk = document.getElementById("leaf1-stalk");
+const leaf2Stalk = document.getElementById("leaf2-stalk");
+
+let seedHead;
+let seedsLayer;
+let faceEmoji;
+let sunflowerPetals = [];
+
+const roseStem=document.getElementById("roseStem");
+const roseFlower=document.getElementById("roseFlower");
+const roseLeaf=document.getElementById("roseLeaf");
+const roseLeaf2=document.getElementById("roseLeaf2");
+const rosePetals=[...roseFlower.querySelectorAll('.rose-petal')];
+const roseCenter=roseFlower.querySelector('.rose-center');
+const roseConnector=document.getElementById("roseConnector");
+
+const edelStem=document.getElementById("edelStem");
+const edelLeaf=document.getElementById("edelLeaf");
+const edelLeaf2=document.getElementById("edelLeaf2");
+const edelFlower=document.getElementById("edelFlower");
+const edelConnector=document.getElementById("edelConnector");
+let edelPetals=[], edelCenter;
+
+// Sunflower petals
+function createSunflowerPetals(){
+  sunflowerPetals.forEach(p=>p.remove());
+  sunflowerPetals=[];
+  let petalCount = 23;
+  for(let i=0;i<petalCount;i++){
+    let angle = (360/petalCount)*i;
+    let petal = document.createElement('div');
+    petal.className = 'petal';
+    petal.style.transform = `rotate(${angle}deg) translateY(-60px) scaleY(0.91)`;
+    petal.style.setProperty('--petal-rotate',angle+'deg');
+    flower.appendChild(petal);
+    sunflowerPetals.push(petal);
+  }
+}
+function showSunflowerPetals(){
+  sunflowerPetals.forEach((petal,i)=>{
+    setTimeout(()=>{petal.classList.add('show');},250+i*30);
+  });
+}
+function hideSunflowerPetals(){
+  sunflowerPetals.forEach(e=>e.classList.remove('show'));
+}
+function createSeedHead(){
+  if(seedHead) seedHead.remove();
+  seedHead=document.createElement('div');
+  seedHead.className="seed-head";
+  seedHead.style.opacity="0";
+  // Decorative seeds layer
+  seedsLayer = document.createElement('div');
+  seedsLayer.className="sunflower-seeds";
+  let nSeeds = 35;
+  let center = 38;
+  let goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  for(let i=0;i<nSeeds;i++){
+    let theta = i * goldenAngle;
+    let r = Math.sqrt(i)*center*0.50;
+    let x = center + r*Math.cos(theta);
+    let y = center + r*Math.sin(theta);
+    let dot=document.createElement('div');
+    dot.className='seed-dot'+(i%6==0?' dark':'');
+    dot.style.left = (x-3.5)+"px";
+    dot.style.top = (y-3.5)+"px";
+    seedsLayer.appendChild(dot);
+  }
+  seedHead.appendChild(seedsLayer);
+  faceEmoji = document.createElement('span');
+  faceEmoji.className='seed-emoji';
+  faceEmoji.textContent = "😊";
+  seedHead.appendChild(faceEmoji);
+  flower.appendChild(seedHead);
+}
+function showSeedHead(){
+  seedHead.style.opacity="1";
+}
+function showSeedEmoji(s,e){
+  setTimeout(()=>{faceEmoji.textContent=s;faceEmoji.style.opacity="1";if(e)faceEmoji.textContent=e;},160);
+}
+function hideSeedEmoji(){
+  faceEmoji.style.opacity = "0";
+}
+function resetSunflower(){
+  seed.style.transform = "";
+  seed.style.opacity = "1";
+  stem.style.height = "0";
+  leaf1Stalk.style.opacity = "0";
+  leaf2Stalk.style.opacity = "0";
+  leaf1.style.opacity = "0";
+  leaf1.style.transform = "scale(0.75)";
+  leaf2.style.opacity = "0";
+  leaf2.style.transform = "scaleX(-1) scale(0.75)";
+  flower.style.width = "0";
+  flower.style.height = "0";
+  flower.style.background="#b89f30";
+  hideSunflowerPetals();
+  if(seedHead) seedHead.style.opacity="0";
+  if(faceEmoji) faceEmoji.style.opacity="0";
+}
+createSunflowerPetals();
+createSeedHead();
+resetSunflower();
+/* Rose build */
+function resetRose(){
+  roseStem.style.height="0";
+  roseConnector.style.display="none";
+  roseConnector.classList.remove("show");
+  roseLeaf.style.opacity="0";
+  roseLeaf.style.transform="rotate(-32deg)";
+  roseLeaf2.style.opacity="0";
+  roseLeaf2.style.transform="scaleX(-1) rotate(-20deg)";
+  roseFlower.classList.remove('show');
+  roseFlower.classList.remove('sb');
+  rosePetals.forEach(p=>{p.classList.remove('show'); p.style.transform="none";});
+  roseCenter.classList.remove('show');
+}
+resetRose();
+/* Edelweis build */
+function createEdelweis(){
+  // petals
+  edelPetals.forEach(p=>p.remove());
+  edelPetals=[];
+  if(edelCenter){edelCenter.remove();}
+  let count=10;
+  for(let i=0;i<count;i++){
+    let angle = (360/count)*i;
+    let ewP=document.createElement('div');
+    ewP.className='ew-petal';
+    ewP.style.transform = `rotate(${angle+19}deg) translateY(-22px) scaleX(1.01)`;
+    edelFlower.appendChild(ewP);
+    edelPetals.push(ewP);
+  }
+  // center
+  edelCenter=document.createElement('div');
+  edelCenter.className='ew-flower-center';
+  edelFlower.appendChild(edelCenter);
+}
+function resetEdelweis(){
+  edelStem.style.height="0";
+  edelConnector.style.display="none";
+  edelConnector.classList.remove("show");
+  edelLeaf.style.opacity="0";
+  edelLeaf.style.transform="rotate(-24deg)";
+  edelLeaf2.style.opacity="0";
+  edelLeaf2.style.transform="scaleX(-1) rotate(-13deg)";
+  edelFlower.classList.remove('show');
+  edelCenter && edelCenter.classList.remove('show');
+  edelPetals.forEach(p=>p.classList.remove('show'));
+}
+createEdelweis();
+resetEdelweis();
+function growSequence() {
+  stage=1;
+  text.innerHTML = "Biji ditanam... Tumbuh bersama di taman! 🌻🌹✳️";
+  setTimeout(()=>{
+    seed.style.transform="translateY(44px)";
+    text.innerHTML = "Biji-biji siap berkecambah!";
+  }, 400);
+  setTimeout(()=>{
+    stage=2;
+    stem.style.height="185px";
+    roseStem.style.height="162px";
+    edelStem.style.height="139px";
+    text.innerHTML = "Batang-batang muncul merona!";
+  }, 1200);
+  setTimeout(()=>{
+    roseConnector.style.display="block";
+    roseConnector.classList.add("show");
+    edelConnector.style.display="block";
+    edelConnector.classList.add("show");
+
+    stage=3;
+    leaf1Stalk.style.opacity="1";
+    leaf2Stalk.style.opacity="1";
+    leaf1.style.opacity="1";
+    leaf2.style.opacity="1";
+    leaf1.style.transform="scale(1) rotate(-13deg)";
+    leaf2.style.transform="scaleX(-1) scale(1) rotate(13deg)";
+    roseLeaf.style.opacity="1";
+    roseLeaf2.style.opacity="1";
+    roseLeaf.style.transform="rotate(-14deg)";
+    roseLeaf2.style.transform="scaleX(-1) rotate(-2deg)";
+    edelLeaf.style.opacity="1";
+    edelLeaf2.style.opacity="1";
+    edelLeaf.style.transform="rotate(-7deg)";
+    edelLeaf2.style.transform="scaleX(-1) rotate(7deg)";
+    text.innerHTML = "Daun dan tangkai muncul, taman mulai menghijau!";
+  }, 1720);
+  setTimeout(()=>{
+    flower.style.width="121px";
+    flower.style.height="123px";
+    flower.style.background="#fada45";
+    roseFlower.classList.add('show');
+    edelFlower.classList.add('show');
+    text.innerHTML = "Bunga-bunga mulai merekah!";
+  }, 2320);
+  setTimeout(()=>{
+    showSunflowerPetals();
+    flower.style.background="#ffe257";
+    // Rose: petals show, spread out nicely, make spiral & not fully symmetrical
+    let roseAngles=[0,-8,17,-13,25,11,-23];
+    rosePetals.forEach((pt,i)=>setTimeout(()=>{
+      pt.classList.add('show');
+      pt.style.transform="scale("+ (1.07 + Math.sin(i)*0.05) +") rotate("+(roseAngles[i] + (Math.random()*8-4))+"deg)";
+    },i*78+30));
+    // Edelweis: petals, but randomize so not all aligned
+    edelPetals.forEach((pt,i)=>{
+      setTimeout(()=>{
+        pt.classList.add('show');
+        let spd = Math.random()*9-4.5;
+        pt.style.transform = pt.style.transform.replace(/rotate\(([^)]+)\)/,
+          function(match,deg){
+            return "rotate("+((parseFloat(deg)+spd).toFixed(1))+"deg)";
+          }
+        );
+      },190+i*47);
+    });
+    text.innerHTML = "Kelopak bunga matari, mawar, edelweis bermekaran";
+  }, 3190);
+  setTimeout(()=>{
+    showSeedHead();
+    roseCenter.classList.add('show');
+    edelCenter.classList.add('show');
+    text.innerHTML = "Tengah bunga bersinar, taman sangat indah!";
+    seed.style.opacity="0.48";
+  }, 4100);
+  setTimeout(()=>{
+    seed.style.opacity="0";
+    showSeedEmoji("🌻");
+    seedHead.style.boxShadow = "0 2px 20px #a2730833,0 0 0 14px #ffe28844";
+    text.innerHTML = "Kupu-kupu mendekat, kelinci meloncat! 🌬️🦋🐇";
+    roseFlower.classList.add('sb');
+    edelFlower.style.animation = 'sway 1.5s infinite';
+  }, 5070);
+  setTimeout(()=>{
+    showSeedEmoji("😋");
+    text.innerHTML="Bunga dan hewan menari bersama angin!<br><small>Refresh untuk tanam ulang ✨</small>";
+  }, 5980);
+}
+let started=false;
+document.body.addEventListener("click", ()=>{
+  if(!started){
+    started=true;
+    growSequence();
+  }
+});
+document.body.addEventListener("touchstart", ()=>{
+  if(!started){
+    started=true;
+    growSequence();
+  }
+});
+</script>
+</body>
+</html>
